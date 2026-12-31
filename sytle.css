@@ -1,0 +1,266 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0
+}
+
+body {
+    --bg: #f3f8f2;
+    --fg: #14261b;
+    --card: #fff;
+    --a: #178a4c;
+    background: var(--bg);
+    color: var(--fg);
+    font: 17px/1.7 "Segoe UI", sans-serif
+}
+
+header {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 5%;
+    background: var(--card)
+}
+
+.logo {
+    font-size: 28px;
+    font-weight: 800;
+    color: var(--a);
+    text-decoration: none
+}
+
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px
+}
+
+nav a {
+    color: var(--fg);
+    text-decoration: none;
+    font-size: 14px;
+    padding: 4px 10px;
+    border-radius: 20px
+}
+
+nav a:hover {
+    background: var(--a);
+    color: #fff
+}
+
+.hero {
+    min-height: 70vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 40px 5%;
+    background-color: #14432a;
+    background-size: cover;
+    background-position: center;
+    color: #fff
+}
+
+h1 {
+    font-size: clamp(34px, 6vw, 70px);
+    line-height: 1.15;
+    max-width: 900px
+}
+
+h2 {
+    font-size: 26px;
+    line-height: 1.3;
+    color: var(--a);
+    margin-bottom: 8px
+}
+
+.btn {
+    margin-top: 24px;
+    padding: 13px 30px;
+    border-radius: 30px;
+    background: var(--a);
+    color: #fff;
+    font-weight: bold;
+    text-decoration: none
+}
+
+.content {
+    max-width: 1150px;
+    margin: auto;
+    padding: 45px 5%;
+    display: grid;
+    gap: 26px
+}
+
+section {
+    background: var(--card);
+    border-radius: 22px;
+    overflow: hidden
+}
+
+img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    min-height: 250px;
+    max-height: 420px;
+    object-fit: cover;
+    background: #8a9b8f
+}
+
+section>div {
+    padding: 26px
+}
+
+footer {
+    text-align: center;
+    padding: 30px
+}
+
+/* макет: карточки */
+.cards .content {
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr))
+}
+
+.cards img {
+    height: 240px
+}
+
+/* макет: зигзаг */
+.zigzag section {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center
+}
+
+.zigzag section:nth-child(even) img {
+    order: 2
+}
+
+/* макет: тёмный */
+.dark {
+    --bg: #0c1210;
+    --fg: #eef5ef;
+    --card: #18221d;
+    --a: #7ddf64
+}
+
+.dark .content {
+    grid-template-columns: repeat(auto-fit, minmax(420px, 1fr))
+}
+
+.dark section {
+    display: grid;
+    grid-template-columns: 150px 1fr;
+    align-items: center
+}
+
+.dark img {
+    height: 100%;
+    min-height: 200px
+}
+
+/* макет: крупные блоки */
+.feature .content {
+    grid-template-columns: 1fr 1fr
+}
+
+.feature section {
+    position: relative;
+    color: #fff
+}
+
+.feature section:first-child,
+.feature section:last-child {
+    grid-column: 1/-1
+}
+
+.feature img {
+    height: 420px;
+    filter: brightness(.55)
+}
+
+.feature section>div {
+    position: absolute;
+    bottom: 0
+}
+
+.feature h2 {
+    color: #fff
+}
+
+/* свои цвета */
+.how {
+    --a: #1769c2;
+    --bg: #eef5fd
+}
+
+.water {
+    --a: #067d8c;
+    --bg: #e8f8f8
+}
+
+.prices {
+    --a: #b85c00;
+    --bg: #fff6e8
+}
+
+.prices section {
+    border-top: 8px solid var(--a)
+}
+
+.contacts {
+    --a: #6b3fb0;
+    --bg: #f5f0fc
+}
+
+@media (max-width:700px) {
+    header {
+        position: static
+    }
+
+    .content {
+        grid-template-columns: 1fr !important
+    }
+
+    .zigzag section,
+    .dark section {
+        grid-template-columns: 1fr
+    }
+
+    .zigzag section:nth-child(even) img {
+        order: 0
+    }
+
+    .feature section>div {
+        position: static;
+        background: #14432a
+    }
+}
+
+/* Переключение страниц в одном файле */
+html {
+    scroll-behavior: smooth
+}
+
+.page {
+    display: none;
+    scroll-margin-top: 300px;
+    background: var(--bg);
+    color: var(--fg)
+}
+
+.page:target,
+#index {
+    display: block
+}
+
+body:has(.page:target:not(#index)) #index {
+    display: none
+}
